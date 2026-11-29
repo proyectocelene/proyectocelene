@@ -323,26 +323,7 @@ import Layout from '../layouts/Layout.astro';
                 <h2 class="hand-drawn" style="color: var(--pc-negro); font-size: 2.2rem; margin-bottom: 10px;">¡Toma el control de tu salud hoy! ⚖️</h2>
                 <p style="font-weight: 600; font-size: 1.1rem; color: #444; margin-bottom: 20px;">Da el primer paso hacia una vida más ligera y saludable con nuestro acompañamiento médico.</p>
                 
-                <p style="font-weight: 800; color: #555; font-size: 1.05rem; margin-bottom: 15px;">Puedes acudir directamente sin cita de Lunes a Sábado (9am - 4pm) o asegurar tu espacio:</p>
-
-                <div style="display: flex; justify-content: center; margin-bottom: 20px;">
-                    <!-- Botón Calendario Google -->
-                    <link href="https://calendar.google.com/calendar/scheduling-button-script.css" rel="stylesheet">
-                    <script src="https://calendar.google.com/calendar/scheduling-button-script.js" async></script>
-                    <script is:inline>
-                        (function () {
-                            var target = document.currentScript;
-                            window.addEventListener('load', function () {
-                                calendar.schedulingButton.load({
-                                    url: 'https://calendar.google.com/calendar/appointments/schedules/AcZssZ2Cl0EQ1_4WR76R8WC_ndVJ-OTJ7IR2g_5FuBAOIkO7eCFfU0wRomWYUY4rExTrPar93Y5yG0TZ?gv=true',
-                                    color: '#d81b60',
-                                    label: '🗓️ Consultar horarios y Agendar',
-                                    target,
-                                });
-                            });
-                        })();
-                    </script>
-                </div>
+                <p style="font-weight: 800; color: #555; font-size: 1.05rem; margin-bottom: 15px;">Puedes acudir directamente sin cita de Lunes a Sábado (9am - 4pm) o escribirnos por WhatsApp:</p>
 
                 <div style="display: flex; justify-content: center;">
                     <button onclick="document.getElementById('modalWaPeso').style.display='flex'" class="btn btn-wa" style="margin: 0; max-width: 350px;" aria-label="Abrir modal de contacto por WhatsApp">Agendar o Dudas 💬</button>

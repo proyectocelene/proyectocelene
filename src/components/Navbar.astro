@@ -1,14 +1,48 @@
 ---
 // Navbar.astro
+const currentPath = Astro.url.pathname.replace(/\/$/, '') || '/index.html';
+
+const navLinks = [
+  { href: '/index.html', label: 'Inicio', match: ['/index.html', '/'] },
+  { href: '/carrera.html', label: '🏃‍♀️ Carrera', match: ['/carrera.html'], accent: 'pink' },
+  { href: '/quienes-somos.html', label: 'Nosotros', match: ['/quienes-somos.html'] },
+  { href: '/modulos1.html', label: 'Módulos', match: ['/modulos1.html'] },
+  { href: '/consultorio-comunitario.html', label: 'Consultorio', match: ['/consultorio-comunitario.html'] },
+  { href: '/servicios.html', label: 'Servicios', match: ['/servicios.html'] },
+  { href: '/farmacia-solidaria.html', label: 'Farmacia', match: ['/farmacia-solidaria.html'] },
+  { href: '/unete-a-nuestro-equipo.html', label: 'Únete / Apoya', match: ['/unete-a-nuestro-equipo.html'] },
+  { href: '/mapa-sitio.html', label: '🔍 Buscar', match: ['/mapa-sitio.html'], accent: 'yellow' },
+];
+
+const isCurrent = (matches: string[]) => matches.some((m) => currentPath === m || currentPath.endsWith(m));
 ---
-<nav id="navbar-container" class="main-nav" role="navigation">
-    <a href="index.html">Inicio</a>
-    <a href="carrera.html" style="background: #ff2a85; border-color: #333333; color: white;">🏃‍♀️ Gran Carrera</a>
-    <a href="quienes-somos.html">Nosotros</a>
-    <a href="modulos1.html">Módulos</a>
-    <a href="consultorio-comunitario.html">Consultorio</a>
-    <a href="servicios.html">Servicios</a>
-    <a href="farmacia-solidaria.html">Farmacia</a>
-    <a href="unete-a-nuestro-equipo.html">Únete / Apoya</a>
-    <a href="mapa-sitio.html" style="background: #fff9c4; border-color: #333333; color: #333333;">🔍 Buscar</a>
+<nav id="navbar-container" class="main-nav" aria-label="Navegación principal">
+    <div class="nav-mobile-bar">
+        <a href="/index.html" class="nav-mobile-brand">🌸 Proyecto Celene</a>
+        <div class="nav-mobile-actions">
+            <a href="/servicios.html" class="nav-mobile-quick">Servicios</a>
+            <button type="button" class="nav-toggle" id="navToggleBtn" aria-expanded="false" aria-controls="navLinksList">
+                Menú ☰
+            </button>
+        </div>
+    </div>
+    <div class="nav-links" id="navLinksList">
+        {navLinks.map((link) => {
+            const active = isCurrent(link.match);
+            const classes = [
+                active ? 'is-active' : '',
+                link.accent === 'pink' ? 'nav-pill-pink' : '',
+                link.accent === 'yellow' ? 'nav-pill-yellow' : ''
+            ].filter(Boolean).join(' ');
+            return (
+                <a
+                    href={link.href}
+                    class={classes}
+                    aria-current={active ? 'page' : undefined}
+                >
+                    {link.label}
+                </a>
+            );
+        })}
+    </div>
 </nav>

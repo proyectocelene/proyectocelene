@@ -726,20 +726,20 @@
                         📧</button>
                 </div>
 
-                <!-- Copiar Teléfono -->
+                <!-- Copiar Teléfono Oficial Proyecto Celene -->
                 <div
                     style="display: flex; width: 100%; border: 3px solid var(--pc-negro); border-radius: 10px; overflow: hidden; background: white;">
                     <div
                         style="padding: 12px; flex: 1; font-weight: 800; font-size: 1.1rem; color: var(--pc-azul-profundo); display: flex; align-items: center; justify-content: center;">
-                        +52 661 286 5423
+                        +52 661 104 4050
                     </div>
-                    <button onclick="copyData('+526612865423', 'btnPhone')" id="btnPhone" aria-label="Copiar número de teléfono del Dr. Donato"
+                    <button onclick="copyData('+526611044050', 'btnPhone')" id="btnPhone" aria-label="Copiar número de teléfono de Proyecto Celene"
                         style="background: var(--pc-azul-suave); border: none; border-left: 3px solid var(--pc-negro); padding: 10px 20px; font-weight: 900; cursor: pointer; transition: 0.2s; font-family: 'Nunito', sans-serif;">Copiar
                         📞</button>
                 </div>
 
-                <button onclick="document.getElementById('modalDrDonato').style.display='flex'" class="btn btn-wa" aria-label="Abrir formulario para contactar al Dr. Donato por WhatsApp"
-                    style="width: 100%; margin: 10px 0 0 0;">WhatsApp con el Dr. Donato <span>💬</span></button>
+                <button onclick="document.getElementById('modalDrDonato').style.display='flex'" class="btn btn-wa" aria-label="Abrir formulario para contactar por WhatsApp de Proyecto Celene"
+                    style="width: 100%; margin: 10px 0 0 0;">WhatsApp Proyecto Celene <span>💬</span></button>
             </div>
         </div>
 
@@ -750,10 +750,9 @@
         <div class="modal-content">
             <span class="close-modal" onclick="document.getElementById('modalDrDonato').style.display='none'">✕</span>
             <h3 class="hand-drawn"
-                style="color:var(--pc-rosa-fuerte); font-size:1.8rem; margin-bottom:10px; margin-top: 0;">Contactar al
-                Dr. Donato</h3>
-            <p style="margin-bottom:15px; font-weight: 600; color: #555;">Déjame tus datos para poder darte una atención
-                directa y más personalizada.</p>
+                style="color:var(--pc-rosa-fuerte); font-size:1.8rem; margin-bottom:10px; margin-top: 0;">Contactar a
+                Proyecto Celene</h3>
+            <p style="margin-bottom:15px; font-weight: 600; color: #555;">Déjanos tus datos y tu mensaje; el equipo de Proyecto Celene te atenderá por nuestro WhatsApp oficial.</p>
             <input type="text" id="dr_nombre" placeholder="Tu Nombre Completo" title="Nombre completo" aria-label="Nombre completo">
             <input type="number" id="dr_edad" placeholder="Tu Edad" title="Edad" aria-label="Edad">
             <textarea id="dr_duda" rows="3" placeholder="¿Cuál es tu duda, consulta médica o propuesta?" title="Consulta o duda" aria-label="Consulta o duda"></textarea>
@@ -778,8 +777,8 @@
             let n = document.getElementById('dr_nombre').value.trim() || 'No especificado';
             let e = document.getElementById('dr_edad').value.trim() || '-';
             let d = document.getElementById('dr_duda').value.trim();
-            let msg = `Hola Dr. Donato.\nSoy *${n}* (${e} años).\n\nTe contacto para lo siguiente:\n"${d}"`;
-            window.open(`https://wa.me/526612865423?text=${encodeURIComponent(msg)}`, '_blank');
+            let msg = `Hola Proyecto Celene 🌸 (atención Dr. Donato).\nSoy *${n}* (${e} años).\n\nMe contacto para lo siguiente:\n"${d}"`;
+            window.open(`https://wa.me/526611044050?text=${encodeURIComponent(msg)}`, '_blank');
             document.getElementById('modalDrDonato').style.display = 'none';
         }
     </script>

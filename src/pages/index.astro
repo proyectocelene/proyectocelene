@@ -9,53 +9,66 @@ import Layout from '../layouts/Layout.astro';
 
         
 
-        <!-- BANNER DE LA GRAN CARRERA CON CAUSA -->
-        <a href="carrera.html" class="race-banner fade-in">
-            <span class="race-badge">¡PRÓXIMO GRAN EVENTO! 🏃‍♀️</span>
-            <span class="race-banner-content">13va. Gran Carrera con Causa - 17 de Octubre, 2026. ¡Inscríbete aquí! 🎗️</span>
-        </a>
+        <!-- BANNER DE TEMPORADA NAVIDEÑA -->
+        <div class="holiday-banner fade-in" role="region" aria-label="Mensaje de temporada navideña">
+            <div class="pc-holiday-garland" aria-hidden="true"></div>
+            <button type="button" class="holiday-badge" onclick="window.triggerChristmasBurst?.('🎄 ¡Felices Fiestas! Gracias por apoyar la lucha contra el cáncer de mama. ✨')" title="Toca para sorpresa navideña">🎄 ¡FELICES FIESTAS!</button>
+            <span class="holiday-banner-content">En esta Navidad regala salud y prevención. Atendemos de Lunes a Sábado (9:00 AM - 4:00 PM). <a href="servicios.html" class="holiday-cta">Ver Servicios ➔</a></span>
+        </div>
 
-        <!-- ================= SECCIÓN 1: BANNER PRINCIPAL ================= -->
-        <header class="hero-section fade-in">
+        <!-- ================= SECCIÓN 1: POSTAL NAVIDEÑA PRINCIPAL ================= -->
+        <header class="hero-section postcard-hero fade-in">
+            <div class="postcard-inner">
+                <button type="button" class="postmark-stamp" onclick="window.triggerChristmasBurst?.('📮 ¡Postal Navideña desde Rosarito! Proyecto Celene te desea salud y alegría. 🎄')" title="Sello postal navideño (toca para sorpresa)">
+                    <span>ROSARITO, B.C.</span>
+                    <strong>DIC • 2026</strong>
+                    <span>POSTAL NAVIDEÑA ❄</span>
+                </button>
 
-            <!-- Logo de la Fundación y Estampilla -->
-            <div class="logo-container float-subtle">
-                <img src="https://i.ibb.co/3mwFFhL6/logo-pc-circulo.png" alt="Proyecto Celene Logo" class="hero-logo">
-                <!-- ESTAMPILLA SNOOPY -->
-                <img src="https://i.ibb.co/Y4pcSz5k/snoopy-18-an.png" alt="Snoopy 18 Aniversario" class="snoopy-stamp"
-                    onclick="this.classList.remove('stamp-dance'); void this.offsetWidth; this.classList.add('stamp-dance');">
-            </div>
+                <!-- Logo de la Fundación y Estampilla -->
+                <div class="logo-container float-subtle">
+                    <span class="stamp-price-tag" aria-hidden="true">25¢</span>
+                    <img src="https://i.ibb.co/3mwFFhL6/logo-pc-circulo.png" alt="Proyecto Celene Logo" class="hero-logo" width="280" height="280" fetchpriority="high">
+                    <span class="santa-hat-egg" role="button" tabindex="0" aria-label="Sorpresa navideña" title="¡Toca para sorpresa navideña!" onclick="window.triggerChristmasBurst?.('🎅 ¡Felices Fiestas! Que la salud, la paz y el amor iluminen tu hogar. 🌸')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click();}">🎅</span>
+                    <!-- ESTAMPILLA SNOOPY -->
+                    <img src="https://i.ibb.co/Y4pcSz5k/snoopy-18-an.png" alt="Snoopy 18 Aniversario" class="snoopy-stamp"
+                        onclick="this.classList.remove('stamp-dance'); void this.offsetWidth; this.classList.add('stamp-dance'); window.triggerChristmasBurst?.('🐾 ¡Snoopy te desea una Feliz Navidad y mucha salud! 🎄');">
+                </div>
 
-            <h1 class="hand-drawn hero-title">Proyecto Celene A. C.</h1>
-            <h2 class="hand-drawn hero-location">Playas de Rosarito. B.C.</h2>
-            <p class="hero-subtitle">Únete a la lucha contra el cáncer de mama <span>🎗️</span></p>
+                <h1 class="hand-drawn hero-title">Proyecto Celene A. C.</h1>
+                <h2 class="hand-drawn hero-location">Playas de Rosarito, B.C.</h2>
+                <p class="hero-subtitle">Únete a la lucha contra el cáncer de mama <span aria-hidden="true">🎗️</span></p>
 
-            <div class="hero-buttons">
-                <a href="mastografia-gratuita.html" class="btn btn-primario">Agendar Mastografía Gratis
-                    <span>🎗️</span></a>
-                <!-- Botón cambiado al estilo verde de WhatsApp -->
-                <a href="orientacion-medica-gratuita.html" class="btn btn-wa">Orientación Médica Gratuita
-                    <span>💬</span></a>
-                <a href="servicios.html" class="btn btn-secundario">Ver Todos los Servicios <span>📋</span></a>
-                <a href="recursos-educativos.html" class="btn btn-llamar">Recursos Educativos <span>📖</span></a>
+                <div class="hero-buttons">
+                    <a href="mastografia-gratuita.html" class="btn btn-primario">Agendar Mastografía Gratis
+                        <span>🎗️</span></a>
+                    <a href="orientacion-medica-gratuita.html" class="btn btn-wa">Orientación Médica Gratuita
+                        <span>💬</span></a>
+                    <a href="servicios.html" class="btn btn-secundario">Ver Todos los Servicios <span>📋</span></a>
+                    <a href="recursos-educativos.html" class="btn btn-llamar">Recursos Educativos <span>📖</span></a>
+                </div>
             </div>
         </header>
 
-        <!-- ================= SECCIÓN 2: BIENVENIDA E IMPACTO ================= -->
-        <section class="welcome-section fade-in">
+        <!-- ================= SECCIÓN 2: POSTAL DE BIENVENIDA ================= -->
+        <section class="welcome-section postcard-note fade-in">
+            <div class="postcard-note-meta">
+                <span class="hand-drawn">Para: Nuestra Comunidad de Rosarito 🌸</span>
+                <span class="stamp-mini">SALUD • AMOR • 2026</span>
+            </div>
             <h2 class="hand-drawn">Tu salud es nuestra misión</h2>
             <p>Somos una fundación médica y comunitaria sin fines de lucro en Rosarito, B.C. Nos dedicamos a la
                 detección temprana del cáncer de mama y a brindar servicios de salud integrales y accesibles para toda
-                la comunidad. <span>🌸</span></p>
+                la comunidad. En estas fiestas decembrinas, nuestro mejor deseo es verte sana y acompañada. <span>🌸</span></p>
             <a href="nuestra-historia.html" class="btn" style="background: var(--pc-negro); color: white; border-color: var(--pc-negro); margin-top: 20px;">Conoce Nuestra Historia <span>📜</span></a>
         </section>
 
-        <!-- ================= SECCIÓN 3: SERVICIOS DESTACADOS ================= -->
+        <!-- ================= SECCIÓN 3: ESTAMPILLAS DE SERVICIOS ================= -->
         <div class="services-header fade-in">
             <h2 class="hand-drawn">Cuidamos de Ti</h2>
         </div>
 
-        <div class="services-grid">
+        <div class="services-grid postcard-stamps-grid">
             <!-- Bloque Nuevo: Atención Médica Gratuita -->
             <div class="service-card fade-in" style="border-color: var(--pc-rosa-fuerte); box-shadow: 6px 6px 0px var(--pc-rosa-fuerte);">
                 <div style="font-size: 3.5rem; margin-bottom: 10px;">🤝</div>
@@ -165,10 +178,8 @@ import Layout from '../layouts/Layout.astro';
         <section class="sitemap-section fade-in"
             style="background: var(--pc-gris-suave); border: 4px dashed var(--pc-negro); border-radius: 20px; padding: 40px 25px; margin-bottom: 50px;">
             <h2 class="hand-drawn"
-                style="text-align: center; color: var(--pc-rosa-fuerte); font-size: 2.5rem; margin-bottom: 15px;">🔍
+                style="text-align: center; color: var(--pc-rosa-fuerte); font-size: 2.5rem; margin-bottom: 24px;">🔍
                 ¿Qué buscas? ¡Encuéntralo aquí!</h2>
-            <p style="text-align: center; font-weight: 600; margin-bottom: 30px; font-size: 1.1rem;">Explora todas
-                nuestras secciones para no perderte de ningún servicio o evento.</p>
 
             <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px;">
                 <!-- Categoría 1 -->
@@ -233,8 +244,11 @@ import Layout from '../layouts/Layout.astro';
                     style="background: white; border: 3px solid var(--pc-negro); border-radius: 15px; padding: 20px; box-shadow: 4px 4px 0 #25d366;">
                     <h3
                         style="color: var(--pc-negro); font-size: 1.2rem; margin-bottom: 10px; border-bottom: 2px solid var(--pc-rosa-fuerte); padding-bottom: 5px;">
-                        <span>🤝</span> Participa</h3>
+                        <span>🤝</span> Participa y Eventos</h3>
                     <ul style="list-style: none; line-height: 1.8; font-weight: 600;">
+                        <li>➔ <a href="carrera.html"
+                                style="color: var(--pc-rosa-fuerte); text-decoration: none;">Archivo: 13va. Gran Carrera</a>
+                        </li>
                         <li>➔ <a href="aniversario.html"
                                 style="color: var(--pc-rosa-fuerte); text-decoration: none;">18° Aniversario Gala</a>
                         </li>
@@ -299,16 +313,140 @@ import Layout from '../layouts/Layout.astro';
             transform: rotate(-5deg);
         }
 
-.hero-section {
-            text-align: center;
-            padding: 40px 20px;
-            background: var(--pc-blanco);
+.hero-section.postcard-hero {
+            padding: 12px;
+            background: repeating-linear-gradient(
+                135deg,
+                var(--pc-rosa-fuerte) 0 14px,
+                #fffdf7 14px 22px,
+                #2e7d32 22px 36px,
+                #fffdf7 36px 44px
+            );
             border: 4px solid var(--pc-negro);
-            border-radius: 25px;
+            border-radius: 26px;
             margin-bottom: 40px;
             box-shadow: 10px 10px 0px var(--pc-rosa-pastell);
             position: relative;
         }
+
+.postcard-inner {
+            text-align: center;
+            padding: 36px 20px;
+            background: #fffdf7;
+            border: 3px solid var(--pc-negro);
+            border-radius: 18px;
+            position: relative;
+        }
+
+.postmark-stamp {
+            position: absolute;
+            top: 16px;
+            right: 18px;
+            width: 112px;
+            height: 112px;
+            border-radius: 50%;
+            border: 3px dashed var(--pc-rosa-fuerte);
+            background: rgba(252, 228, 236, 0.45);
+            color: var(--pc-rosa-oscuro);
+            font-family: 'Courier Prime', monospace;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 2px;
+            font-size: 0.68rem;
+            line-height: 1.15;
+            transform: rotate(10deg);
+            cursor: pointer;
+            transition: transform 150ms var(--ease-out);
+            z-index: 5;
+        }
+
+.postmark-stamp strong {
+            font-size: 0.88rem;
+            border-top: 1px solid var(--pc-rosa-fuerte);
+            border-bottom: 1px solid var(--pc-rosa-fuerte);
+            padding: 2px 6px;
+        }
+
+.postmark-stamp:active {
+            transform: rotate(4deg) scale(0.95);
+        }
+
+.stamp-price-tag {
+            position: absolute;
+            top: 4px;
+            right: -6px;
+            background: #fff9c4;
+            color: var(--pc-negro);
+            border: 2px solid var(--pc-negro);
+            border-radius: 8px;
+            padding: 2px 7px;
+            font-family: 'Courier Prime', monospace;
+            font-weight: 700;
+            font-size: 0.8rem;
+            box-shadow: 2px 2px 0 var(--pc-rosa-fuerte);
+            z-index: 12;
+        }
+
+.postcard-note-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            border-bottom: 2px dashed var(--pc-rosa-medio);
+            padding-bottom: 10px;
+            margin-bottom: 16px;
+            font-size: 1.05rem;
+            color: var(--pc-rosa-oscuro);
+            font-weight: 700;
+        }
+
+.stamp-mini {
+            font-family: 'Courier Prime', monospace;
+            font-size: 0.78rem;
+            font-weight: 700;
+            background: #fffdf7;
+            color: var(--pc-negro);
+            border: 2px solid var(--pc-negro);
+            padding: 3px 9px;
+            border-radius: 6px;
+        }
+
+/* Estampillas navideñas en tarjetas de servicios */
+.postcard-stamps-grid .service-card {
+            background: #fffdf7;
+            border: 3px solid var(--pc-negro);
+            outline: 5px dashed #ffffff;
+            outline-offset: -8px;
+            box-shadow: 7px 7px 0px var(--pc-rosa-pastell);
+            position: relative;
+        }
+
+.postcard-stamps-grid .service-card::before {
+            content: "25¢ • CELENE POST";
+            display: block;
+            font-family: 'Courier Prime', monospace;
+            font-size: 0.72rem;
+            font-weight: 700;
+            letter-spacing: 0.6px;
+            color: var(--pc-rosa-oscuro);
+            text-align: left;
+            margin-bottom: 10px;
+            padding-bottom: 6px;
+            border-bottom: 2px dotted var(--pc-rosa-medio);
+        }
+
+@media (max-width: 640px) {
+    .postmark-stamp {
+        position: static;
+        margin: 0 auto 14px;
+        width: 96px;
+        height: 96px;
+        font-size: 0.62rem;
+    }
+}
 
 .logo-container {
             position: relative;
@@ -399,14 +537,16 @@ import Layout from '../layouts/Layout.astro';
             border-radius: 20px;
             padding: 20px;
             text-align: center;
-            transition: transform 0.2s;
+            transition: transform 200ms var(--ease-out), box-shadow 200ms var(--ease-out);
             box-shadow: 6px 6px 0px var(--pc-gris-suave);
         }
 
-.service-card:hover {
-            transform: translateY(-8px);
-            box-shadow: 8px 8px 0px var(--pc-rosa-medio);
-        }
+@media (hover: hover) and (pointer: fine) {
+    .service-card:hover {
+        transform: translateY(-8px);
+        box-shadow: 8px 8px 0px var(--pc-rosa-medio);
+    }
+}
 
 .service-img {
             width: 100%;
@@ -772,45 +912,73 @@ import Layout from '../layouts/Layout.astro';
             border-color: var(--pc-rosa-fuerte);
         }
 
-.race-banner {
+.santa-hat-egg {
+            position: absolute;
+            top: -14px;
+            left: -12px;
+            font-size: 2.3rem;
+            cursor: pointer;
+            transform: rotate(-18deg);
+            filter: drop-shadow(2px 2px 0 var(--pc-negro));
+            transition: transform 150ms var(--ease-out);
+            user-select: none;
+            z-index: 11;
+        }
+
+.santa-hat-egg:active {
+            transform: scale(1.25) rotate(-8deg);
+        }
+
+.holiday-banner {
             display: block;
-            background: var(--pc-rosa-fuerte);
-            color: white;
+            background: #fffdf7;
+            color: var(--pc-negro);
             text-align: center;
-            padding: 20px;
-            border-radius: 20px;
-            text-decoration: none;
+            padding: 16px 20px 20px;
+            border-radius: 22px;
             margin-bottom: 30px;
             border: 4px solid var(--pc-negro);
-            box-shadow: 6px 6px 0px var(--pc-negro);
-            transition: transform 0.2s, box-shadow 0.2s;
+            box-shadow: 6px 6px 0px #2e7d32;
+            transition: transform 200ms var(--ease-out), box-shadow 200ms var(--ease-out);
             position: relative;
-            overflow: hidden;
         }
 
-.race-banner:hover {
-            transform: translateY(-4px);
-            box-shadow: 10px 10px 0px var(--pc-amarillo);
-            color: white;
-        }
-
-.race-banner-content {
-            font-size: 1.25rem;
-            font-weight: 800;
-            letter-spacing: 0.5px;
-        }
-
-.race-badge {
-            background: var(--pc-amarillo);
-            color: var(--pc-negro);
-            padding: 4px 12px;
+.holiday-badge {
+            background: #c62828;
+            color: #ffffff;
+            padding: 5px 14px;
+            font-family: 'Nunito', sans-serif;
             font-weight: 900;
             border-radius: 20px;
-            font-size: 0.9rem;
+            font-size: 0.92rem;
             margin-right: 10px;
+            margin-bottom: 6px;
             border: 2px solid var(--pc-negro);
             display: inline-block;
-            transform: rotate(-3deg);
+            transform: rotate(-2deg);
             box-shadow: 2px 2px 0 var(--pc-negro);
+            cursor: pointer;
         }
+
+.holiday-banner-content {
+            font-size: 1.08rem;
+            font-weight: 800;
+            line-height: 1.5;
+        }
+
+.holiday-cta {
+            display: inline-block;
+            margin-left: 8px;
+            color: var(--pc-rosa-fuerte);
+            text-decoration: underline;
+            text-decoration-thickness: 3px;
+            font-weight: 900;
+        }
+
+@media (hover: hover) and (pointer: fine) {
+    .holiday-banner:hover {
+        transform: translateY(-3px);
+        box-shadow: 8px 8px 0px #c62828;
+    }
+}
 </style>

@@ -473,6 +473,14 @@
                 document.getElementById("cd_hours").innerText = "00";
                 document.getElementById("cd_mins").innerText = "00";
                 document.getElementById("cd_secs").innerText = "00";
+                const cdContainer = document.querySelector(".countdown-container");
+                if (cdContainer && !document.getElementById("race-archive-note")) {
+                    const note = document.createElement("p");
+                    note.id = "race-archive-note";
+                    note.style.cssText = "background: rgba(0,0,0,0.35); color: #FFD23F; padding: 10px 16px; border-radius: 12px; font-weight: 800; margin-top: 12px; border: 2px solid #FFD23F;";
+                    note.textContent = "🎗️ Edición 2026 realizada con éxito. ¡Gracias por correr por amor a ellas! Archivo conmemorativo.";
+                    cdContainer.insertAdjacentElement("afterend", note);
+                }
                 return;
             }
 

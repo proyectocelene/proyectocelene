@@ -1,6 +1,7 @@
 ---
 // servicios.astro
 import Layout from '../layouts/Layout.astro';
+import servicesInfoData from '../../public/data/servicios.json';
 ---
 
 <Layout title="Servicios - Proyecto Celene" description="Catálogo de servicios médicos de Proyecto Celene. Ofrecemos mastografías, consultas, papanicolaou, salud sexual, laboratorios y más con cuotas de recuperación accesibles.">
@@ -8,12 +9,7 @@ import Layout from '../layouts/Layout.astro';
 
         
         <header class="header">
-            <svg class="snoopy-float" viewBox="0 0 100 100">
-                <path d="M20 50 Q 50 10, 80 50 Q 50 90, 20 50" stroke="black" stroke-width="4" fill="#fce4ec" />
-                <circle cx="40" cy="45" r="3" fill="black" />
-                <circle cx="60" cy="45" r="3" fill="black" />
-                <path d="M45 60 Q 50 65, 55 60" stroke="black" stroke-width="2" fill="none" />
-            </svg>
+            <img src="https://i.ibb.co/3mwFFhL6/logo-pc-circulo.png" alt="Logo Proyecto Celene" class="snoopy-float" width="90" height="90" style="border-radius: 50%; border: 3px solid var(--pc-negro); background: white; object-fit: cover;" />
             <h1 class="hand-drawn">Catálogo de Salud Celene</h1>
             <p class="header-info">Ofrecemos servicios médicos de alta calidad, empáticos e integrales, con
                 <strong>cuotas de recuperación accesibles</strong>. Proyecto Celene no tiene fines de lucro; tu
@@ -24,7 +20,7 @@ import Layout from '../layouts/Layout.astro';
             <div class="search-container">
                 <input type="text" id="serviceSearch"
                     placeholder="Busca un servicio (ej. diabetes, diu, embarazo, consulta)..."
-                    onkeyup="searchServices()">
+                    oninput="searchServices()" onkeyup="searchServices()">
             </div>
         </header>
 
@@ -1033,10 +1029,16 @@ import Layout from '../layouts/Layout.astro';
 
     </div> <!-- FINAL DEL CONTAINER -->
 
+    <div id="noServicesMsg" style="display: none; text-align: center; padding: 35px 20px; background: var(--pc-rosa-pastell); border: 3px dashed var(--pc-negro); border-radius: 20px; margin: 20px 0;">
+        <h3 class="hand-drawn" style="color: var(--pc-rosa-fuerte); font-size: 1.6rem; margin-bottom: 8px;">No encontramos servicios con esa búsqueda</h3>
+        <p style="font-weight: 600; color: var(--pc-negro); margin-bottom: 15px;">Intenta con otra palabra (por ejemplo: consulta, mujer, vacuna, laboratorio) o explora todas las categorías.</p>
+        <button type="button" class="btn btn-primario" style="max-width: 260px; margin-bottom: 0;" onclick="filterCategory('all')">Ver todos los servicios</button>
+    </div>
+
     <!-- MODAL GLOBAL DE INFORMACION -->
-    <div id="serviceModal" class="modal">
+    <div id="serviceModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="modalHeader" aria-hidden="true">
         <div class="modal-content">
-            <span class="close-modal" onclick="closeModal()">✕</span>
+            <button type="button" class="close-modal" onclick="closeModal()" aria-label="Cerrar ventana" style="background: none; border: none;">✕</button>
             <div id="modalHeader"></div>
             <div id="modalBody" class="modal-body"></div>
 
@@ -1080,44 +1082,27 @@ import Layout from '../layouts/Layout.astro';
             </div>
 
             <p style="text-align: center; margin-top: 25px; font-weight: 800; color: #555;">Puedes acudir directamente
-                sin cita de Lunes a Domingo (9am - 4pm) o asegurar tu espacio:</p>
-
-            <div style="text-align: center; margin-top: 15px; display: flex; justify-content: center;">
-                <link href="https://calendar.google.com/calendar/scheduling-button-script.css" rel="stylesheet">
-                <script src="https://calendar.google.com/calendar/scheduling-button-script.js" async></script>
-                <script is:inline>
-                    (function () {
-                        var target = document.currentScript;
-                        window.addEventListener('load', function () {
-                            calendar.schedulingButton.load({
-                                url: 'https://calendar.google.com/calendar/appointments/schedules/AcZssZ2Cl0EQ1_4WR76R8WC_ndVJ-OTJ7IR2g_5FuBAOIkO7eCFfU0wRomWYUY4rExTrPar93Y5yG0TZ?gv=true',
-                                color: '#d81b60',
-                                label: '🗓️ Consultar horarios y Agendar',
-                                target,
-                            });
-                        });
-                    })();
-                </script>
-            </div>
+                sin cita de Lunes a Sábado (9:00 am - 4:00 pm) o escribirnos al WhatsApp oficial de Proyecto Celene (661 104 4050).</p>
         </div>
     </div>
 
+    <script id="services-json-data" type="application/json" set:html={JSON.stringify(servicesInfoData)}></script>
     <script is:inline>
         /* =========================================
            BASE DE DATOS COMPLETA DE SERVICIOS
         ========================================= */
         let currentServiceWaMsg = "";
         let currentServiceId = "";
-
         let servicesInfo = {};
 
-        // Cargar información de servicios dinámicamente
-        fetch('data/servicios.json')
-            .then(response => response.json())
-            .then(data => {
-                servicesInfo = data;
-            })
-            .catch(error => console.error('Error al cargar la información de servicios:', error));
+        try {
+            const rawDataEl = document.getElementById('services-json-data');
+            if (rawDataEl && rawDataEl.textContent) {
+                servicesInfo = JSON.parse(rawDataEl.textContent);
+            }
+        } catch (e) {
+            console.error('Error al leer datos locales de servicios:', e);
+        }
 
         /* =========================================
            FUNCIONES DE FILTRADO Y BUSQUEDA
@@ -1161,6 +1146,12 @@ import Layout from '../layouts/Layout.astro';
                         card.style.display = "none";
                     }
                 }
+            }
+
+            const visibleCards = Array.from(cards).filter(c => c.id !== 'labPromoBanner' && c.id !== 'sexualEducationalModule' && c.id !== 'sexPromoBanner' && c.style.display !== 'none');
+            const emptyMsg = document.getElementById('noServicesMsg');
+            if (emptyMsg) {
+                emptyMsg.style.display = visibleCards.length === 0 ? 'block' : 'none';
             }
         }
 
@@ -1320,7 +1311,7 @@ import Layout from '../layouts/Layout.astro';
 
             // Agregar botón de guía educativa si el servicio lo tiene configurado
             if (info.eduLink) {
-                bodyHtml += `<div style="text-align: center; margin-top: 20px;"><a href="${info.eduLink}" class="btn" style="background: var(--pc-azul-suave); border-color: var(--pc-negro); width: 100%; box-shadow: 0 4px 0 var(--pc-negro); display: block;"><span>📖</span> Leer Guía Educativa</a>`;
+                bodyHtml += `<div style="text-align: center; margin-top: 20px;"><a href="${info.eduLink}" class="btn" style="background: var(--pc-azul-suave); border-color: var(--pc-negro); width: 100%; box-shadow: 0 4px 0 var(--pc-negro); display: block;"><span>📖</span> Leer Guía Educativa</a></div>`;
             }
 
             if (id === 'papa') {
@@ -1339,10 +1330,19 @@ import Layout from '../layouts/Layout.astro';
             currentServiceWaMsg = info.waMsg;
             currentServiceId = id;
 
-            document.getElementById('serviceModal').style.display = "flex";
+            const modalEl = document.getElementById('serviceModal');
+            modalEl.style.display = "flex";
+            modalEl.setAttribute('aria-hidden', 'false');
+            document.body.style.overflow = 'hidden';
         }
 
-        function closeModal() { document.getElementById('serviceModal').style.display = "none"; }
+        function closeModal() {
+            const modalEl = document.getElementById('serviceModal');
+            if (!modalEl) return;
+            modalEl.style.display = "none";
+            modalEl.setAttribute('aria-hidden', 'true');
+            document.body.style.overflow = '';
+        }
 
         function sendServiceWa(isDomicilio = false) {
             let nombre = document.getElementById('sm_nombre').value.trim() || "No especificado";
@@ -1382,7 +1382,8 @@ import Layout from '../layouts/Layout.astro';
             
             closeModal();
         }
-        window.onclick = function (event) { if (event.target == document.getElementById('serviceModal')) closeModal(); }
+        window.addEventListener('click', function (event) { if (event.target == document.getElementById('serviceModal')) closeModal(); });
+        document.addEventListener('keydown', function (event) { if (event.key === 'Escape') closeModal(); });
 
         // Iniciar con la vista de "Todos" activa y sin banners basura
         filterCategory('all');

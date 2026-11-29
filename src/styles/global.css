@@ -10,6 +10,7 @@
     --pc-verde-wa-oscuro: #1b9c4b;
     --pc-azul-suave: #e3f2fd;
     --pc-gris-suave: #f9f9f9;
+    --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
 }
 
 * {
@@ -18,12 +19,43 @@
     padding: 0;
 }
 
+html {
+    -webkit-tap-highlight-color: transparent;
+}
+
 body {
     font-family: 'Nunito', sans-serif;
     background: var(--pc-blanco);
     color: var(--pc-negro);
     line-height: 1.5;
     overflow-x: hidden;
+}
+
+button, a, [role="button"], input[type="submit"], input[type="button"] {
+    touch-action: manipulation;
+}
+
+:focus-visible {
+    outline: 3px solid var(--pc-rosa-fuerte);
+    outline-offset: 3px;
+}
+
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+@media (pointer: coarse) {
+    input, textarea, select {
+        font-size: 16px;
+    }
 }
 
 .hand-drawn {
@@ -39,8 +71,8 @@ body {
 /* ANIMACIONES */
 .fade-in {
     opacity: 0;
-    transform: translateY(20px);
-    transition: all 0.6s ease-out;
+    transform: translateY(18px);
+    transition: opacity 0.45s var(--ease-out), transform 0.45s var(--ease-out);
 }
 
 .fade-in.visible {
@@ -73,8 +105,7 @@ body {
     font-size: 1.1rem;
     cursor: pointer;
     position: relative;
-    top: 0;
-    transition: all 0.1s;
+    transition: transform 120ms var(--ease-out), box-shadow 120ms var(--ease-out), background-color 150ms ease;
     font-family: 'Nunito', sans-serif;
     width: 100%;
     max-width: 350px;
@@ -82,10 +113,11 @@ body {
     background: var(--pc-gris-suave);
     color: var(--pc-negro);
     box-shadow: 0 6px 0 var(--pc-negro);
+    user-select: none;
 }
 
 .btn:active {
-    top: 6px;
+    transform: translateY(6px);
     box-shadow: 0 0px 0 transparent !important;
 }
 
@@ -131,42 +163,135 @@ body {
 
 /* NAVEGACIÓN PRINCIPAL GLOBAL */
 .main-nav {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 10px;
     margin-bottom: 30px;
-    padding: 15px;
+    padding: 14px;
     background: var(--pc-blanco, #ffffff);
     border: 3px solid var(--pc-negro, #333333);
     border-radius: 20px;
     box-shadow: 6px 6px 0px var(--pc-rosa-pastell, #fce4ec);
 }
 
-.main-nav a {
+.nav-mobile-bar {
+    display: none;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.nav-mobile-brand {
+    font-family: 'Handlee', cursive;
+    font-weight: 800;
+    font-size: 1.15rem;
+    color: var(--pc-rosa-fuerte);
+    text-decoration: none;
+}
+
+.nav-mobile-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.nav-mobile-quick {
+    text-decoration: none;
+    background: var(--pc-rosa-pastell);
+    color: var(--pc-negro);
+    border: 2px solid var(--pc-negro);
+    border-radius: 12px;
+    padding: 6px 12px;
+    font-weight: 800;
+    font-size: 0.9rem;
+}
+
+.nav-toggle {
+    background: var(--pc-rosa-fuerte);
+    color: white;
+    border: 2px solid var(--pc-negro);
+    border-radius: 12px;
+    padding: 6px 14px;
+    font-family: 'Nunito', sans-serif;
+    font-weight: 800;
+    font-size: 0.95rem;
+    cursor: pointer;
+    box-shadow: 0 3px 0 var(--pc-negro);
+    user-select: none;
+}
+
+.nav-toggle:active {
+    transform: translateY(3px);
+    box-shadow: none;
+}
+
+.nav-links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+}
+
+.main-nav .nav-links a,
+.main-nav > a {
     text-decoration: none;
     color: var(--pc-negro, #333333);
     font-weight: 800;
-    font-size: 1.05rem;
-    padding: 8px 15px;
+    font-size: 1.02rem;
+    padding: 8px 14px;
     border-radius: 15px;
-    transition: all 0.2s;
+    transition: transform 150ms var(--ease-out), background-color 150ms ease, color 150ms ease, box-shadow 150ms var(--ease-out);
     border: 2px solid transparent;
 }
 
-.main-nav a:hover {
-    background: var(--pc-rosa-fuerte, #d81b60);
-    color: var(--pc-blanco, #ffffff);
-    border-color: var(--pc-negro, #333333);
-    box-shadow: 3px 3px 0 var(--pc-negro, #333333);
-    transform: translateY(-2px);
+.main-nav .nav-links a.nav-pill-pink,
+.main-nav > a.nav-pill-pink {
+    background: #ff2a85;
+    border-color: #333333;
+    color: white;
+}
+
+.main-nav .nav-links a.nav-pill-yellow,
+.main-nav > a.nav-pill-yellow {
+    background: #fff9c4;
+    border-color: #333333;
+    color: #333333;
+}
+
+.main-nav .nav-links a.is-active,
+.main-nav .nav-links a[aria-current="page"] {
+    background: var(--pc-rosa-pastell);
+    color: var(--pc-rosa-oscuro);
+    border-color: var(--pc-negro);
+    box-shadow: 3px 3px 0 var(--pc-rosa-fuerte);
+}
+
+@media (max-width: 640px) {
+    .nav-mobile-bar {
+        display: flex;
+    }
+
+    .nav-links {
+        display: none;
+        margin-top: 12px;
+        padding-top: 12px;
+        border-top: 2px dashed var(--pc-rosa-medio);
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    .nav-links.is-open {
+        display: flex;
+    }
+
+    .main-nav .nav-links a {
+        text-align: center;
+        border-color: #eee;
+    }
 }
 
 /* BOTON WHATSAPP FLOTANTE GLOBAL */
 .global-wa-float {
     position: fixed;
-    bottom: 20px;
-    right: 20px;
+    bottom: calc(20px + env(safe-area-inset-bottom));
+    right: calc(20px + env(safe-area-inset-right));
     background: #25d366;
     color: white;
     width: 60px;
@@ -179,13 +304,15 @@ body {
     border: 3px solid #333333;
     box-shadow: 4px 4px 0 #333333;
     z-index: 9999;
-    transition: 0.2s;
+    transition: transform 150ms var(--ease-out), box-shadow 150ms var(--ease-out);
     text-decoration: none;
+    cursor: pointer;
+    user-select: none;
 }
 
-.global-wa-float:hover {
-    transform: translateY(-5px);
-    box-shadow: 4px 8px 0 #333333;
+.global-wa-float:active {
+    transform: translateY(3px);
+    box-shadow: 1px 1px 0 #333333;
 }
 
 /* BOTON CALENDARIO ANIMADO GLOBAL */
@@ -202,16 +329,10 @@ body {
     font-weight: 900;
     text-decoration: none;
     box-shadow: 6px 6px 0 var(--pc-negro, #333333);
-    transition: all 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    transition: transform 200ms var(--ease-out), box-shadow 200ms var(--ease-out), background-color 150ms ease;
     font-family: 'Nunito', sans-serif;
     margin: 10px 0;
-}
-
-.calendar-btn:hover {
-    transform: translateY(-5px) scale(1.03);
-    box-shadow: 8px 12px 0 var(--pc-negro, #333333);
-    background: var(--pc-rosa-medio, #f06292);
-    color: white;
+    user-select: none;
 }
 
 .calendar-btn:active {
@@ -294,26 +415,30 @@ body {
     padding: 25px;
     position: relative;
     box-shadow: 8px 8px 0px #fff9c4;
-    animation: popInWa 0.3s ease-out;
+    animation: popInWa 0.25s var(--ease-out);
     font-family: 'Nunito', sans-serif;
 }
 
 .global-wa-close {
     position: absolute;
     top: 10px;
-    right: 15px;
-    font-size: 1.5rem;
+    right: 12px;
+    font-size: 1.4rem;
     cursor: pointer;
     font-weight: 900;
     color: #333333;
+    background: transparent;
+    border: none;
+    padding: 4px 8px;
+    border-radius: 8px;
+    line-height: 1;
 }
 
 @keyframes popInWa {
     0% {
-        transform: scale(0.8);
+        transform: scale(0.92);
         opacity: 0;
     }
-
     100% {
         transform: scale(1);
         opacity: 1;
@@ -323,8 +448,8 @@ body {
 /* PÍLDORA FLOTANTE PARA VOLVER ARRIBA (GLOBAL) */
 .global-top-pill {
     position: fixed;
-    bottom: 20px;
-    left: 20px;
+    bottom: calc(20px + env(safe-area-inset-bottom));
+    left: calc(20px + env(safe-area-inset-left));
     background: var(--pc-negro, #333333);
     color: var(--pc-blanco, #ffffff);
     padding: 10px 20px;
@@ -335,7 +460,7 @@ body {
     border: 3px solid var(--pc-blanco, #ffffff);
     box-shadow: 4px 4px 0 var(--pc-rosa-fuerte, #d81b60);
     z-index: 9998;
-    transition: all 0.3s ease;
+    transition: opacity 200ms ease, transform 200ms var(--ease-out), background-color 150ms ease, box-shadow 200ms var(--ease-out);
     text-decoration: none;
     opacity: 0;
     pointer-events: none;
@@ -343,6 +468,7 @@ body {
     display: flex;
     align-items: center;
     gap: 8px;
+    user-select: none;
 }
 
 .global-top-pill.visible {
@@ -351,9 +477,160 @@ body {
     transform: translateY(0);
 }
 
-.global-top-pill:hover {
-    background: var(--pc-rosa-fuerte, #d81b60);
-    color: var(--pc-blanco, #ffffff);
-    transform: translateY(-5px);
-    box-shadow: 4px 8px 0 var(--pc-negro, #333333);
+/* HOVER SOLO EN DISPOSITIVOS CON PUNTERO PRECISO */
+@media (hover: hover) and (pointer: fine) {
+    .main-nav .nav-links a:hover,
+    .main-nav > a:hover {
+        background: var(--pc-rosa-fuerte, #d81b60);
+        color: var(--pc-blanco, #ffffff);
+        border-color: var(--pc-negro, #333333);
+        box-shadow: 3px 3px 0 var(--pc-negro, #333333);
+        transform: translateY(-2px);
+    }
+
+    .global-wa-float:hover {
+        transform: translateY(-4px);
+        box-shadow: 4px 8px 0 #333333;
+    }
+
+    .calendar-btn:hover {
+        transform: translateY(-4px) scale(1.02);
+        box-shadow: 8px 10px 0 var(--pc-negro, #333333);
+        background: var(--pc-rosa-medio, #f06292);
+        color: white;
+    }
+
+    .global-top-pill:hover {
+        background: var(--pc-rosa-fuerte, #d81b60);
+        color: var(--pc-blanco, #ffffff);
+        transform: translateY(-4px);
+        box-shadow: 4px 8px 0 var(--pc-negro, #333333);
+    }
+}
+
+/* RESPETO A PREFERENCIA DE MOVIMIENTO REDUCIDO */
+@media (prefers-reduced-motion: reduce) {
+    .fade-in {
+        opacity: 1;
+        transform: none;
+        transition: none;
+    }
+    .float-subtle,
+    .calendar-icon,
+    .global-wa-modal-content,
+    .pc-snowflake {
+        animation: none !important;
+    }
+    .pc-snow-layer {
+        display: none !important;
+    }
+    * {
+        scroll-behavior: auto !important;
+    }
+}
+
+/* =========================================
+   TEMA NAVIDEÑO ACOGEDOR (TEMPORADA)
+   ========================================= */
+.pc-snow-layer {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 9990;
+    overflow: hidden;
+}
+
+.pc-snowflake {
+    position: fixed;
+    top: -12vh;
+    color: #ffffff;
+    text-shadow: 0 1px 3px rgba(173, 20, 87, 0.35), 0 0 6px rgba(255, 255, 255, 0.9);
+    user-select: none;
+    will-change: transform;
+    animation: pcSnowFall linear infinite;
+}
+
+@keyframes pcSnowFall {
+    0% {
+        transform: translate3d(0, -10vh, 0) rotate(0deg);
+    }
+    50% {
+        transform: translate3d(18px, 50vh, 0) rotate(180deg);
+    }
+    100% {
+        transform: translate3d(-12px, 112vh, 0) rotate(360deg);
+    }
+}
+
+.pc-holiday-music-btn {
+    position: fixed;
+    bottom: calc(74px + env(safe-area-inset-bottom));
+    left: calc(20px + env(safe-area-inset-left));
+    background: #1b5e20;
+    color: #ffffff;
+    padding: 8px 15px;
+    border-radius: 50px;
+    font-family: 'Nunito', sans-serif;
+    font-weight: 800;
+    font-size: 0.92rem;
+    border: 3px solid var(--pc-negro, #333333);
+    box-shadow: 3px 3px 0 #c62828;
+    z-index: 9997;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    user-select: none;
+    transition: transform 150ms var(--ease-out), background-color 150ms ease, box-shadow 150ms var(--ease-out);
+}
+
+.pc-holiday-music-btn.is-playing {
+    background: #c62828;
+    box-shadow: 3px 3px 0 #ffd54f;
+}
+
+.pc-holiday-music-btn:active {
+    transform: translateY(3px);
+    box-shadow: none;
+}
+
+.pc-holiday-toast {
+    position: fixed;
+    top: calc(20px + env(safe-area-inset-top));
+    left: 50%;
+    transform: translateX(-50%) translateY(-20px);
+    background: #fff9c4;
+    color: var(--pc-negro, #333333);
+    border: 3px solid var(--pc-negro, #333333);
+    box-shadow: 5px 5px 0 var(--pc-rosa-fuerte, #d81b60);
+    border-radius: 20px;
+    padding: 12px 20px;
+    font-family: 'Nunito', sans-serif;
+    font-weight: 800;
+    font-size: 0.98rem;
+    z-index: 10001;
+    max-width: min(92vw, 460px);
+    text-align: center;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 220ms ease, transform 220ms var(--ease-out);
+}
+
+.pc-holiday-toast.is-visible {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+}
+
+.pc-holiday-garland {
+    height: 10px;
+    border-radius: 999px;
+    margin-bottom: 14px;
+    background: repeating-linear-gradient(
+        90deg,
+        #c62828 0 18px,
+        #fff9c4 18px 26px,
+        #2e7d32 26px 44px,
+        #fce4ec 44px 52px
+    );
+    border: 2px solid var(--pc-negro, #333333);
 }

@@ -9,27 +9,48 @@ interface Props {
   description?: string;
   showFooter?: boolean;
   bodyClass?: string;
+  noindex?: boolean;
+  ogImage?: string;
 }
 
 const { 
   title = "Proyecto Celene", 
   description = "Proyecto Celene A.C. - Ayuda médica y social en Rosarito, B.C.",
   showFooter = true,
-  bodyClass = ""
+  bodyClass = "",
+  noindex = false,
+  ogImage = "https://i.ibb.co/3mwFFhL6/logo-pc-circulo.png"
 } = Astro.props;
+
+const canonicalUrl = new URL(Astro.url.pathname, Astro.site || 'https://proyectocelene.org').toString();
 ---
 
 <!DOCTYPE html>
 <html lang="es">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#d81b60">
     <title>{title}</title>
     <meta name="description" content={description}>
-    <meta name="robots" content="index, follow">
+    <meta name="robots" content={noindex ? "noindex, nofollow" : "index, follow"}>
+    <link rel="canonical" href={canonicalUrl}>
     <link rel="icon" href="https://i.ibb.co/3mwFFhL6/logo-pc-circulo.png" type="image/png">
+
+    <meta property="og:type" content="website">
+    <meta property="og:url" content={canonicalUrl}>
+    <meta property="og:title" content={title}>
+    <meta property="og:description" content={description}>
+    <meta property="og:image" content={ogImage}>
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content={title}>
+    <meta name="twitter:description" content={description}>
+    <meta name="twitter:image" content={ogImage}>
     
-    <link href="https://fonts.googleapis.com/css2?family=Handlee&family=Nunito:wght@400;600;800;900&family=Shrikhand&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&family=Handlee&family=Nunito:wght@400;600;800;900&family=Shrikhand&display=swap" rel="stylesheet">
+    <slot name="head" />
 </head>
 <body class={bodyClass}>
     <div class="container">
@@ -41,6 +62,6 @@ const {
     </div>
     
     <!-- Script global de interactividad (WhatsApp flotante, píldora volver arriba, etc.) -->
-    <script is:inline src="js/global.js"></script>
+    <script is:inline src="/js/global.js"></script>
 </body>
 </html>

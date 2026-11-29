@@ -4,7 +4,7 @@
     <meta name="description" content="Dr. Donato de Bolsillo: Bitácora médica PWA para registrar síntomas, medicamentos y controlar tu salud de forma sencilla.">
 
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>Dr. Donato de Bolsillo</title>
     <link rel="icon" href="https://i.ibb.co/3mwFFhL6/logo-pc-circulo.png" type="image/png">
     
@@ -677,7 +677,7 @@ input[type=number]::-webkit-inner-spin-button,
             mensaje += `%0AHola Dr. Donato, me gustaría saber si tiene disponibilidad en este horario. Quedo en espera de su confirmación.`;
 
             cerrarCita();
-            const url = `https://wa.me/526612865423?text=${mensaje}`;
+            const url = `https://wa.me/526611044050?text=${mensaje}`;
             window.open(url, '_blank');
         }
 
@@ -1275,7 +1275,7 @@ input[type=number]::-webkit-inner-spin-button,
             localStorage.setItem('lastWhatsApp', Date.now().toString());
             checkReminders(); 
 
-            const url = `https://wa.me/526612865423?text=${mensaje}`;
+            const url = `https://wa.me/526611044050?text=${mensaje}`;
             window.open(url, '_blank');
         }
 
@@ -1323,7 +1323,7 @@ input[type=number]::-webkit-inner-spin-button,
                 }
             });
 
-            const url = `https://wa.me/526612865423?text=${mensaje}`;
+            const url = `https://wa.me/526611044050?text=${mensaje}`;
             window.open(url, '_blank');
         }
 

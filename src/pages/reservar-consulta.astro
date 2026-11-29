@@ -9,9 +9,8 @@ import Layout from '../layouts/Layout.astro';
         
 
         <header class="header fade-in">
-            <h1 class="hand-drawn">Reserva tu Consulta <span>📅</span></h1>
-            <p>Selecciona el día y la hora que mejor se adapten a ti para tu cita con el Dr. Carlos Donato en Proyecto
-                Celene.</p>
+            <h1 class="hand-drawn">Agenda tu Consulta <span>📅</span></h1>
+            <p>En Proyecto Celene te atendemos sin cita previa por orden de llegada o puedes coordinar tu visita directamente por el WhatsApp oficial de la fundación.</p>
         </header>
 
         <!-- NAVEGACIÓN RÁPIDA (TABS) -->
@@ -22,13 +21,20 @@ import Layout from '../layouts/Layout.astro';
             <a href="dr-donato.html" class="tab-btn">👨‍⚕️ Perfil Dr. Donato</a>
         </nav>
 
-        <!-- GOOGLE CALENDAR IFRAME -->
-        <section class="calendar-wrapper fade-in">
-            <!-- Google Calendar Appointment Scheduling begin -->
-            <iframe
-                src="https://calendar.google.com/calendar/appointments/schedules/AcZssZ2Cl0EQ1_4WR76R8WC_ndVJ-OTJ7IR2g_5FuBAOIkO7eCFfU0wRomWYUY4rExTrPar93Y5yG0TZ?gv=true"
-                style="border: 0" width="100%" height="650" frameborder="0" title="Calendario de citas del Dr. Donato - Proyecto Celene" loading="lazy"></iframe>
-            <!-- end Google Calendar Appointment Scheduling -->
+        <!-- ATENCIÓN SIN CITA Y WHATSAPP OFICIAL PROYECTO CELENE -->
+        <section class="calendar-wrapper fade-in" style="padding: 30px 22px; text-align: center;">
+            <h2 class="hand-drawn" style="color: var(--pc-rosa-fuerte); font-size: 2rem; margin-bottom: 12px;">Atención en Proyecto Celene <span>🏥</span></h2>
+            <p style="font-size: 1.08rem; font-weight: 700; color: var(--pc-negro); max-width: 650px; margin: 0 auto 20px;">
+                Puedes acudir <strong>sin cita</strong> de <strong>Lunes a Sábado de 9:00 AM a 4:00 PM</strong> (atención por orden de llegada), o escribirnos al WhatsApp oficial de Proyecto Celene para orientarte y confirmar tu visita.
+            </p>
+            <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 15px;">
+                <a href="https://wa.me/526611044050?text=Hola%20Proyecto%20Celene%20%F0%9F%8C%B8.%20Me%20gustar%C3%ADa%20agendar%20o%20pedir%20informes%20para%20una%20consulta%20m%C3%A9dica." target="_blank" rel="noopener" class="btn btn-wa" style="margin-bottom: 0; max-width: 320px;">
+                    Escribir por WhatsApp <span>💬</span>
+                </a>
+                <a href="tel:6611044050" class="btn btn-llamar" style="margin-bottom: 0; max-width: 260px;">
+                    Llamar al 661 104 4050 <span>📞</span>
+                </a>
+            </div>
         </section>
 
         <!-- OPCIONES DE PAGO -->
@@ -146,17 +152,29 @@ import Layout from '../layouts/Layout.astro';
 
         function copyToClipboard(inputId, btn) {
             var copyText = document.getElementById(inputId);
+            if (!copyText) return;
             copyText.select();
             copyText.setSelectionRange(0, 99999);
-            navigator.clipboard.writeText(copyText.value).then(() => {
+            const showCopied = () => {
                 let originalHTML = btn.innerHTML;
                 btn.innerHTML = "¡Copiado! ✅";
                 btn.style.background = "var(--pc-rosa-fuerte)";
+                btn.style.color = "#ffffff";
                 setTimeout(() => {
                     btn.innerHTML = originalHTML;
                     btn.style.background = "";
+                    btn.style.color = "";
                 }, 2000);
-            });
+            };
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(copyText.value).then(showCopied).catch(() => {
+                    document.execCommand('copy');
+                    showCopied();
+                });
+            } else {
+                document.execCommand('copy');
+                showCopied();
+            }
         }
 
         function sendReceiptWa() {

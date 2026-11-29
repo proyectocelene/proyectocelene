@@ -1,0 +1,62 @@
+---
+// 404.astro
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout title="Página no encontrada - Proyecto Celene" description="No encontramos la página que buscas, pero aquí tienes acceso rápido a nuestros servicios médicos y apoyo comunitario." noindex={true}>
+    <section class="not-found-card fade-in">
+        <div class="not-found-code" aria-hidden="true">404 🌸</div>
+        <h1 class="hand-drawn">¡Ups! No encontramos esta página</h1>
+        <p>Es posible que el enlace haya cambiado o que la dirección tenga un error. Te ayudamos a regresar al lugar correcto:</p>
+        <div class="not-found-actions">
+            <a href="/index.html" class="btn btn-primario">Ir al Inicio 🏠</a>
+            <a href="/servicios.html" class="btn btn-secundario">Ver Servicios 📋</a>
+            <a href="/mastografia-gratuita.html" class="btn btn-llamar">Mastografía Gratis 🎀</a>
+            <button type="button" class="btn btn-wa" onclick="typeof openGlobalWaModal === 'function' && openGlobalWaModal()">Escribir por WhatsApp 💬</button>
+        </div>
+    </section>
+</Layout>
+
+<style>
+.not-found-card {
+    background: var(--pc-rosa-pastell);
+    border: 4px solid var(--pc-negro);
+    border-radius: 25px;
+    padding: 45px 25px;
+    text-align: center;
+    margin-bottom: 40px;
+    box-shadow: 10px 10px 0 var(--pc-negro);
+}
+
+.not-found-code {
+    font-family: 'Shrikhand', cursive;
+    font-size: 3.4rem;
+    color: var(--pc-rosa-fuerte);
+    margin-bottom: 10px;
+}
+
+.not-found-card h1 {
+    font-size: 2.2rem;
+    color: var(--pc-negro);
+    margin-bottom: 12px;
+}
+
+.not-found-card p {
+    max-width: 620px;
+    margin: 0 auto 28px;
+    font-size: 1.1rem;
+    font-weight: 600;
+}
+
+.not-found-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 15px;
+}
+
+.not-found-actions .btn {
+    margin-bottom: 0;
+    max-width: 260px;
+}
+</style>
